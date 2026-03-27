@@ -1,0 +1,989 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PHẦN 2 CÂU HỎI TRẮC NGHIỆM GIẢI PHẪU HỆ CƠ</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- React & ReactDOM -->
+    <script src="https://unpkg.com/react@18/umd/react.production.min.js" crossorigin></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js" crossorigin></script>
+    
+    <!-- Babel -->
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+    <style>
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+    </style>
+</head>
+<body class="bg-red-50">
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { useState, useEffect } = React;
+
+        // DÁN TOÀN BỘ NỘI DUNG FILE WORD CỦA BẠN VÀO BÊN DƯỚI DÒNG NÀY
+        const rawQuizData = `
+PHẦN 2 CÂU HỎI TRẮC NGHIỆM GIẢI PHẪU HỆ CƠ
+TEAMDRCAT
+Tài liệu được biên soạn dựa trên kiến thức chuẩn Y HÀ NỘI
+ 
+Phần 5: Đại cương và Các Nguyên tắc 
+Câu 151: Mô cơ chiếm khoảng bao nhiêu phần trăm khối lượng cơ thể người?
+A. 10 - 20%
+B. 25 - 35%
+C. 40 - 50%
+D. 60 - 70%
+Đáp án: C
+Giải thích: "Ở người, mô cơ chiếm 40 - 50% khối lượng cơ thể và vì thế đóng vai trò lớn trong tạo nên hình thể của cơ thể".
+Câu 152: Sự khác biệt chính về cấu trúc giữa cơ vân và cơ trơn là gì?
+A. Cơ vân có nhiều nhân, cơ trơn chỉ có một nhân.
+B. Cơ vân có các xơ myosin và actin được tổ chức thành các thành phần đều, lặp lại.
+C. Cơ vân được chi phối bởi hệ thần kinh tự chủ, cơ trơn được chi phối bởi hệ thần kinh thân thể.
+D. Cơ vân có khả năng tái sinh mạnh, cơ trơn thì không.
+Đáp án: B
+Giải thích: Đặc điểm nhận dạng chính là "Cả cơ bám xương và cơ tim đều có thể được gọi là cơ vân vì các xơ myosin và actin của chúng được tổ chức thành những thành phần đều, lặp lại... Cơ trơn, trái lại, không có các thành phần lặp lại, và không có vân".
+Câu 153: Cấu trúc nào sau đây KHÔNG phải là một cách đặt tên cơ theo hình dạng?
+A. Cơ trám
+B. Cơ thon
+C. Cơ hai bụng
+D. Cơ vuông đùi
+Đáp án: C
+Giải thích: Cơ hai bụng được đặt tên theo "số đầu cơ hay bụng cơ", không phải theo hình dạng tổng thể của nó. Các cơ trám, thon, vuông đều được đặt tên theo hình dạng.
+Câu 154: Vách gian cơ là sự phát triển vào sâu của cấu trúc nào?
+A. Màng nội cơ 
+B. Màng chu cơ 
+C. Màng trên cơ 
+D. Mạc 
+Đáp án: D
+Giải thích: Mạc (mạc sâu) bao bọc các cơ và "cùng với xương giới hạn nên những khoang chứa cơ, mạch và thần kinh". Các vách gian cơ là những phần của mạc chạy vào sâu để ngăn cách các khoang này.
+Câu 155: Một vận động viên cử tạ tập luyện trong nhiều năm có bắp tay to và khỏe hơn. Hiện tượng này chủ yếu là do:
+A. Tăng số lượng sợi cơ 
+B. Sợi cơ to ra bằng cách tổng hợp thêm các tơ cơ 
+C. Tăng số lượng tế bào vệ tinh.
+D. Chuyển đổi từ sợi cơ trơn thành sợi cơ vân.
+Đáp án: B
+Giải thích: Sợi cơ bám xương không có khả năng phân bào sau khi sinh. "Tuy không thể phân chia nhưng sợi cơ có thể to ra bằng cách tổng hợp thêm các tơ cơ". Đây là cơ chế chính của phì đại cơ do tập luyện.
+Câu 156: Theo kiến trúc sợi cơ, cơ thẳng đùi được xếp vào loại nào?
+A. Cơ song song
+B. Cơ lông vũ đơn
+C. Cơ lông vũ kép
+D. Cơ đa lông vũ
+Đáp án: C
+Giải thích: Cơ thẳng đùi làm ví dụ điển hình cho "cơ lông vũ kép)".
+Câu 157: Trong phẫu thuật lấy vạt da-cơ, tại sao cơ loại IV theo phân loại của Mathes & Nahai (ví dụ: cơ may) lại không thích hợp để lấy vạt?
+A. Vì nó có một cuống mạch duy nhất, nếu tổn thương sẽ gây hoại tử toàn bộ.
+B. Vì nó có hai cuống mạch trội, khó bảo tồn cả hai.
+C. Vì nó có nhiều cuống mạch nhỏ gần bằng nhau, vạt khó sống được với chỉ một cuống.
+D. Vì nó có một cuống mạch trội và nhiều cuống mạch nhỏ, khó bóc tách.
+Đáp án: C
+Giải thích: Cơ loại IV "gồm nhiều cuống mạch nhỏ gần bằng nhau, vạt nâng lên khó sống được với chỉ một trong các cuống này".
+Câu 158: Khớp thần kinh - cơ là nơi tiếp xúc giữa:
+A. Một nơron vận động alpha và một nơron vận động gamma.
+B. Nhánh tận của một nhánh trục vận động alpha và một sợi cơ.
+C. Một sợi cơ và một sợi cảm giác.
+D. Một tế bào vệ tinh và một sợi cơ.
+Đáp án: B
+Giải thích: "Nhánh tận của một nhánh trục vận động a tiếp xúc với một sợi cơ tại một synáp đặc biệt gọi là khớp thần kinh cơ".
+Câu 159: Một bệnh nhân bị đột quỵ não ảnh hưởng đến vùng vỏ vận động. Khám thấy bệnh nhân bị liệt nửa người với tình trạng tăng trương lực cơ và tăng phản xạ gân xương. Tình trạng liệt này được gọi là gì?
+A. Liệt mềm
+B. Liệt cứng
+C. Teo cơ
+D. Xơ hóa cơ
+Đáp án: B
+Giải thích: Đây là mô tả kinh điển của liệt cứng. Nó xảy ra khi "nơron vận động chi phối cơ bám xương không bị tổn thương nhưng các nơron chi phối cho nơron này... bị tổn thương", thường gặp trong tổn thương não hoặc tủy sống.
+Câu 160: Cấu trúc nào có chức năng như một "gân dẹt và rộng"?
+A. Mạc 
+B. Cân 
+C. Dây chằng 
+D. Màng gian cốt 
+Đáp án: B
+Giải thích: Cân được định nghĩa là "những tấm mô sợi đặc màu trắng như ngọc trai, có thể được xem như là những gân rộng, dẹt của các cơ rộng, dẹt".
+ 
+Phần 6: Cơ và Mạc của Chi trên 
+Câu 161: Tam giác bả vai là nơi đi qua của cấu trúc nào?
+A. Thần kinh nách
+B. Động mạch mũ cánh tay sau
+C. Các mạch mũ vai
+D. Thần kinh quay
+Đáp án: C
+Giải thích: Thành sau nách có 3 khe hở. Lỗ tứ giác cho thần kinh nách và động mạch mũ cánh tay sau đi qua. Tam giác cơ-tam đầu cho thần kinh quay và động mạch cánh tay sâu đi qua. "phần trong được gọi là tam giác bả vai, là nơi mà các mạch mũ vai đi qua".
+Câu 162: Dây chằng treo nách là sự liên tiếp của cấu trúc nào?
+A. Mạc ngực
+B. Mạc đòn - ngực
+C. Mạc nách
+D. Mạc phủ cơ lưng rộng
+Đáp án: C
+Giải thích:"Mạc nách tách ra tại bờ dưới cơ ngực lớn một lá đi lên ở mặt sâu của cơ; lá này tách ra bọc cơ ngực bé... Phần mạc nối mạc nách với mạc bọc cơ ngực bé được gọi là dây chằng treo nách".
+Câu 163: Cơ nào sau đây có tác dụng xoay xương vai lên trên?
+A. Cơ trám và cơ nâng vai
+B. Cơ thang (sợi trên và dưới) và cơ răng trước
+C. Cơ ngực bé và cơ dưới đòn
+D. Cơ lưng rộng và cơ tròn lớn
+Đáp án: B
+Giải thích: Động tác xoay xương vai lên trên (để giạng tay qua đầu) là sự phối hợp của cơ thang (các sợi trên và dưới cùng co) và cơ răng trước. Cơ thang có động tác "các sợi trên và dưới cùng co xoay xương vai lên trên". Cơ răng trước có động tác "xoay xương vai lên trên".
+Câu 164: Vách gian cơ trong của cánh tay bị xuyên qua bởi cấu trúc nào sau đây?
+A. Thần kinh quay
+B. Thần kinh cơ bì
+C. Thần kinh trụ và động mạch bên trụ trên
+D. Thần kinh giữa
+Đáp án: C
+Giải thích: "nó bị thần kinh trụ và động mạch bên trụ trên xuyên qua".
+Câu 165: Trong các cơ của ngăn trước cẳng tay, cơ nào KHÔNG đi qua ống cổ tay?
+A. Cơ gấp các ngón tay nông
+B. Cơ gấp ngón cái dài
+C. Cơ gan tay dài
+D. Cơ sấp vuông
+Đáp án: D
+Giải thích: Cơ sấp vuông là cơ nằm ở lớp sâu nhất, chỉ bám vào 1/4 dưới của xương quay và xương trụ, không đi xuống cổ tay. Các cơ còn lại đều có gân đi qua hoặc liên quan đến hãm gân gấp ở cổ tay.
+Câu 166: Hãm gân duỗi ở cổ tay chia khoang chứa gân duỗi thành bao nhiêu đường hầm?
+A. 4
+B. 5
+C. 6
+D. 7
+Đáp án: C
+Giải thích: "Mặt sâu của hãm gân duỗi tách ra các vách sợi đến bám vào các xương cổ tay, chia ngăn chứa gân duỗi này thành 6 đường hầm nhỏ riêng biệt".
+Câu 167: Một bệnh nhân bị hội chứng De Quervain (viêm bao gân), gây đau ở vùng hõm lào giải phẫu. Tình trạng này liên quan đến các gân trong đường hầm thứ mấy của hãm gân duỗi?
+A. Đường hầm 1 (cơ giạng ngón cái dài, duỗi ngón cái ngắn)
+B. Đường hầm 2 (cơ duỗi cổ tay quay dài và ngắn)
+C. Đường hầm 3 (cơ duỗi ngón cái dài)
+D. Đường hầm 4 (cơ duỗi các ngón và duỗi ngón trỏ)
+Đáp án: A
+Giải thích: Hội chứng De Quervain là viêm bao gân của đường hầm duỗi thứ nhất, chứa gân cơ giạng ngón cái dài và cơ duỗi ngón cái ngắn. Các gân này giới hạn hõm lào giải phẫu.
+Câu 168: Cơ nào sau đây có gân đi xuyên qua gân của cơ gấp các ngón tay nông để bám vào đốt xa?
+A. Các cơ giun
+B. Cơ gấp các ngón tay sâu
+C. Các cơ gian cốt
+D. Cơ gấp ngón cái dài
+Đáp án: B
+Giải thích: Gân cơ gấp nông (gân thủng) tách đôi để cho gân cơ gấp sâu (gân xuyên) đi qua. Gân cơ gấp nông "tách đôi thành 2 chẽ... (gân thủng)" và gân cơ gấp sâu "xuống bám vào nền của đốt xa".
+Câu 169: Cơ nào sau đây có tác dụng duỗi cẳng tay và được chi phối bởi thần kinh quay?
+A. Cơ cánh tay
+B. Cơ khuỷu
+C. Cơ sấp tròn
+D. Cơ nhị đầu cánh tay
+Đáp án: B
+Giải thích: Cơ khuỷu là một cơ nhỏ ở vùng khuỷu sau, có tác dụng "Duỗi cẳng tay tại khớp khuỷu" và được thần kinh quay chi phối, hoạt động cùng cơ tam đầu.
+Câu 170: Các khoang mạc của gan tay có ý nghĩa lâm sàng vì:
+A. Chúng chứa các mạch máu chính của bàn tay.
+B. Chúng có thể là đường lây lan của nhiễm trùng.
+C. Chúng giới hạn các cử động của ngón tay.
+D. Chúng chứa các dây thần kinh cảm giác chính.
+Đáp án: B
+Giải thích: Các khoang mạc của gan tay (khoang mô cái, khoang giữa gan tay). Các khoang này liên tiếp với các ống cơ giun và có thể trở thành đường dẫn cho mủ và nhiễm trùng lan rộng từ cẳng tay vào bàn tay hoặc ngược lại.
+Câu 171: Cơ nào sau đây có hai đầu (nông và sâu) và được chi phối bởi hai dây thần kinh khác nhau (thần kinh giữa và thần kinh trụ)?
+A. Cơ giạng ngón cái ngắn
+B. Cơ gấp ngón cái ngắn
+C. Cơ đối chiếu ngón cái
+D. Cơ khép ngón cái
+Đáp án: B
+Giải thích: Cơ gấp ngón cái ngắn có hai đầu. Bó nông thường do thần kinh giữa chi phối, trong khi bó sâu thường do nhánh sâu của thần kinh trụ chi phối. "Thần kinh giữa chi phối... bó nông cơ gấp ngón cái ngắn... Thần kinh trụ chi phối tất cả các cơ còn lại".
+Câu 172: Trục của bàn tay để xác định động tác giạng/khép các ngón II-V là đường đi qua ngón tay nào?
+A. Ngón II (ngón trỏ)
+B. Ngón III (ngón giữa)
+C. Ngón IV (ngón nhẫn)
+D. Ngón V (ngón út)
+Đáp án: B
+Giải thích: Các cơ gian cốt gan tay "Khép các ngón tay... (trừ ngón giữa)". Các cơ gian cốt mu tay "Giạng... các ngón tay II - IV". Điều này ngụ ý rằng ngón giữa là trục, nó chỉ có thể giạng sang hai bên chứ không khép.
+Câu 173: Cơ nào sau đây có nguyên ủy từ mỏm trên lồi cầu trong xương cánh tay?
+A. Cơ cánh tay quay
+B. Cơ duỗi cổ tay quay ngắn
+C. Cơ sấp tròn
+D. Cơ ngửa
+Đáp án: C
+Giải thích: Mỏm trên lồi cầu trong là nguyên ủy chung của nhiều cơ gấp cẳng tay, bao gồm cả cơ sấp tròn. Các cơ duỗi và cơ ngửa có nguyên ủy từ mỏm trên lồi cầu ngoài.
+Câu 174: Một bệnh nhân bị vết thương ở cổ tay làm đứt gân cơ gan tay dài. Hậu quả chức năng chính sẽ là gì?
+A. Mất khả năng gấp cổ tay.
+B. Yếu động tác đối chiếu ngón cái.
+C. Không có hậu quả chức năng đáng kể.
+D. Mất cảm giác vùng gan tay.
+Đáp án: C
+Giải thích: Cơ gan tay dài là một cơ yếu và không có ở khoảng 15% dân số. Gân của nó chủ yếu bám vào cân gan tay. Việc mất chức năng của cơ này không gây ra suy yếu đáng kể nào cho bàn tay và cổ tay.
+Câu 175: Cơ nào sau đây có tác dụng duỗi ngón trỏ một cách độc lập?
+A. Cơ duỗi các ngón tay
+B. Cơ duỗi ngón trỏ
+C. Cơ gian cốt mu tay I
+D. Cơ giun I
+Đáp án: B
+Giải thích: Cơ duỗi ngón trỏ là một cơ riêng biệt có gân đi vào ngón trỏ, cho phép duỗi ngón này độc lập với các ngón khác.
+ 
+Phần 7: Cơ và Mạc của Chi dưới 
+Câu 176: Tiêm bắp vào vùng mông, vị trí an toàn nhất để tránh tổn thương thần kinh ngồi là ở đâu?
+A. 1/4 dưới-trong
+B. 1/4 dưới-ngoài
+C. 1/4 trên-trong
+D. 1/4 trên-ngoài
+Đáp án: D
+Giải thích: Thần kinh ngồi chạy qua phần dưới của vùng mông. Để tránh nó, vị trí tiêm an toàn là vào cơ mông nhỡ ở 1/4 trên-ngoài của mông."Cơ mông nhỡ là vị trí thuận tiện để tiêm bắp".
+Câu 177: Lỗ tĩnh mạch hiển trên mạc đùi có một bờ hình liềm. Bờ này nằm ở phía nào của lỗ?
+A. Trên-trong
+B. Dưới-ngoài
+C. Trên-ngoài
+D. Dưới-trong
+Đáp án: B
+Giải thích: Lỗ tĩnh mạch hiển "có một bờ hình liềm ở phía dưới - ngoài".
+Câu 178: Cơ nào sau đây nằm trong ngăn trước của đùi nhưng lại có tác dụng gấp cẳng chân?
+A. Cơ thẳng đùi
+B. Cơ rộng giữa
+C. Cơ may
+D. Cơ lược
+Đáp án: C
+Giải thích: Cơ may là cơ dài nhất cơ thể, bắt chéo qua cả khớp hông và khớp gối. Động tác của nó bao gồm "Gấp đùi và cẳng chân".
+Câu 179: Một bệnh nhân bị rách gân gót (gân Achilles). Bệnh nhân sẽ bị yếu động tác nào một cách nghiêm trọng?
+A. Gấp mu bàn chân
+B. Gấp gan bàn chân
+C. Nghiêng trong bàn chân
+D. Nghiêng ngoài bàn chân
+Đáp án: B
+Giải thích: Gân gót là gân chung của cơ tam đầu cẳng chân (cơ bụng chân và cơ dép), là nhóm cơ gấp gan chân mạnh nhất. Đứt gân này sẽ làm mất hoặc yếu nghiêm trọng khả năng kiễng chân (gấp gan chân).
+Câu 180: Thần kinh nào chi phối cho cơ duỗi các ngón chân ngắn ở mu chân?
+A. Thần kinh mác nông
+B. Thần kinh mác sâu
+C. Thần kinh chày
+D. Thần kinh hiển
+Đáp án: B
+Giải thích: Cơ duỗi các ngón chân ngắn là cơ duy nhất ở mu chân. Thần kinh mác sâu chi phối cho toàn bộ ngăn trước cẳng chân và tiếp tục đi xuống mu chân để chi phối cho cơ này.
+Câu 181: Cơ nào sau đây có gân chạy trong một bao hoạt dịch chung với gân cơ mác dài ở sau mắt cá ngoài?
+A. Cơ chày sau
+B. Cơ mác ba
+C. Cơ mác ngắn
+D. Cơ duỗi các ngón chân dài
+Đáp án: C
+Giải thích: "nằm trong một bao gân chung với gân cơ mác dài" khi chúng chạy sau mắt cá ngoài.
+Câu 182: Cơ nào sau đây KHÔNG tham gia tạo nên "chân ngỗng"?
+A. Cơ may
+B. Cơ thon
+C. Cơ bán gân
+D. Cơ bán màng
+Đáp án: D
+Giải thích: Chân ngỗng được tạo bởi gân của 3 cơ: cơ may, cơ thon và cơ bán gân. Cơ bán màng cũng là một cơ đùi sau nhưng bám tận ở vị trí khác, chủ yếu ở mặt sau lồi cầu trong xương chày.
+Câu 183: Cơ nào sau đây thuộc lớp thứ hai (lớp giữa) của các cơ gan chân?
+A. Cơ gấp các ngón chân ngắn
+B. Cơ vuông gan chân
+C. Cơ khép ngón cái
+D. Các cơ gian cốt
+Đáp án: B
+Giải thích: Các cơ gan chân được xếp thành 4 lớp. Lớp thứ hai bao gồm "cơ vuông gan chân và các cơ giun".
+Câu 184: Một bệnh nhân bị gãy xương thuyền ở bàn chân. Gân của cơ nào sau đây có thể bị ảnh hưởng do nó bám vào củ xương thuyền?
+A. Cơ chày trước
+B. Cơ chày sau
+C. Cơ mác dài
+D. Cơ gấp các ngón chân dài
+Đáp án: B
+Giải thích: Cơ chày sau có một chỗ bám tận chính và quan trọng vào "Củ xương thuyền".
+Câu 185: Động tác "nghiêng trong" bàn chân là sự kết hợp của những cử động nào?
+A. Gấp mu, khép và xoay trong
+B. Gấp gan, giạng và xoay ngoài
+C. Gấp gan, khép và xoay trong
+D. Gấp mu, giạng và xoay ngoài
+Đáp án: C
+Giải thích: Nghiêng trong là một cử động phức hợp bao gồm gấp gan chân, khép và xoay trong. Nó được thực hiện chủ yếu bởi cơ chày trước và cơ chày sau.
+Câu 186: Hãm gân cơ duỗi dưới có hình dạng đặc trưng là gì?
+A. Hình chữ nhật
+B. Hình tam giác
+C. Hình chữ Y
+D. Hình dải băng đơn
+Đáp án: C
+Giải thích: Hãm gân cơ duỗi dưới là "một dải mạc hình chữ Y".
+Câu 187: Cơ nào sau đây có tác dụng duỗi đùi và được chi phối bởi thần kinh chày?
+A. Cơ mông lớn
+B. Cơ khép lớn (phần duỗi)
+C. Cơ thẳng đùi
+D. Cơ mông nhỡ
+Đáp án: B
+Giải thích: Cơ khép lớn có hai phần. Phần duỗi của nó có chức năng và chi phối thần kinh (nhánh chày của thần kinh ngồi) tương tự như các cơ đùi sau, thực hiện động tác duỗi đùi.
+Câu 188: Cơ nào sau đây có gân đi chéo qua gan chân để bám vào nền xương đốt bàn I và xương chêm trong, giúp nâng đỡ vòm ngang của bàn chân?
+A. Cơ chày trước
+B. Cơ chày sau
+C. Cơ mác dài
+D. Cơ mác ngắn
+Đáp án: C
+Giải thích: Gân cơ mác dài có đường đi đặc biệt, "chạy chếch qua gan chân để tới bám tận vào nền xương đốt bàn chân I và xương chêm trong", tạo thành một cái quai treo giúp "giữ vững các vòm gan chân".
+Câu 189: Thần kinh nào chi phối cho phần lớn các cơ nội tại của gan chân?
+A. Thần kinh gan chân trong
+B. Thần kinh gan chân ngoài
+C. Thần kinh mác sâu
+D. Thần kinh bắp chân
+Đáp án: B
+Giải thích: Thần kinh chày chia thành thần kinh gan chân trong và ngoài. "cơ giun I do thần kinh gan chân trong chi phối, tất cả các cơ còn lại do thần kinh gan chân ngoài chi phối", cho thấy thần kinh gan chân ngoài chi phối nhiều cơ hơn.
+Câu 190: Cơ nào sau đây có một gân rất dài và mỏng, đôi khi được sử dụng làm mảnh ghép gân trong phẫu thuật tái tạo?
+A. Cơ khoeo
+B. Cơ gan chân
+C. Cơ mác ba
+D. Cơ vuông đùi
+Đáp án: B
+Giải thích: Cơ gan chân là một cơ nhỏ với bụng cơ ngắn và một gân rất dài, mảnh. Gân này thường được gọi là "thần kinh của người mới học giải phẫu" vì dễ bị nhầm lẫn. Do tính chất này và ít quan trọng về chức năng, nó thường được dùng làm mảnh ghép.
+ 
+Phần 8: Cơ và Mạc của Đầu, Cổ và Thân 
+Câu 191: Cấu trúc nào được hình thành bởi sự tập trung và đan xen của nhiều cơ quanh miệng ở ngoài góc miệng?
+A. Cân trên sọ
+B. Trụ xơ - cơ 
+C. Đường trắng
+D. Thể đáy chậu
+Đáp án: B
+Giải thích: "phần lớn các cơ của nhóm cơ quanh miệng tập trung lại và đan với nhau tại một điểm ở ngang bên ngoài góc miệng tạo nên một trụ xơ - cơ chắc đặc (gọi là modiolus)".
+Câu 192: Cơ nào sau đây có tác dụng kéo xương hàm dưới ra sau (đưa hàm về vị trí cũ sau khi đưa ra trước)?
+A. Cơ cắn (phần sâu) và cơ thái dương (phần sau)
+B. Cơ chân bướm ngoài
+C. Cơ chân bướm trong
+D. Cơ hai bụng
+Đáp án: A
+Giải thích: Cơ cắn có động tác "kéo xương hàm dưới ra sau (phần sâu)". Cơ thái dương có động tác "riêng các sợi sau co kéo xương hàm ra sau".
+Câu 193: Một bệnh nhân bị liệt thần kinh mặt (VII) ngoại biên. Bệnh nhân sẽ KHÔNG thể thực hiện động tác nào sau đây?
+A. Nhai thức ăn
+B. Nhắm chặt mắt
+C. Cảm nhận vị giác ở 2/3 trước lưỡi
+D. Cảm nhận xúc giác ở da mặt
+Đáp án: B
+Giải thích: Thần kinh mặt chi phối vận động cho các cơ bám da mặt, bao gồm cơ vòng mắt (để nhắm mắt). Nhai do thần kinh V3 chi phối. Cảm giác vị giác 2/3 trước lưỡi cũng do thần kinh mặt (nhánh thừng nhĩ) nhưng câu hỏi tập trung vào vận động. Cảm giác da mặt do thần kinh V chi phối.
+Câu 194: Lá trước sống của mạc cổ sâu bao bọc nhóm cơ nào?
+A. Các cơ trên móng và dưới móng
+B. Cơ ức - đòn - chũm và cơ thang
+C. Các cơ trước sống và các cơ bậc thang
+D. Các cơ nhai
+Đáp án: C
+Giải thích: "Lá trước sống che phủ các cơ trước sống và trải rộng sang bên trước cơ bậc thang trước, cơ bậc thang giữa và cơ nâng vai".
+Câu 195: Tam giác dưới cằm được giới hạn bởi hai cạnh bên là cấu trúc nào?
+A. Bụng trên cơ vai - móng
+B. Bụng trước của các cơ hai bụng
+C. Bờ trước của các cơ ức - đòn - chũm
+D. Cơ hàm - móng
+Đáp án: B
+Giải thích: Tam giác dưới cằm là một tam giác đơn, được giới hạn bởi "hai cạnh bên là bụng trước của các cơ hai bụng".
+Câu 196: Các cơ lưng đích thực (cơ nội tại) được chi phối bởi nhánh nào của các thần kinh sống?
+A. Nhánh trước
+B. Nhánh sau
+C. Nhánh thông trắng
+D. Nhánh màng não
+Đáp án: B
+Giải thích: Một nguyên tắc quan trọng là các cơ lưng đích thực (cơ dựng sống, v.v.) "đều do các nhánh sau của thần kinh sống chi phối". Các cơ lưng không đích thực (nông) do các nhánh trước chi phối.
+Câu 197: Hướng chạy của các sợi cơ gian sườn trong là:
+A. Chếch xuống dưới và ra trước
+B. Chếch xuống dưới và ra sau
+C. Ngang
+D. Thẳng đứng
+Đáp án: B
+Giải thích: "Các sợi của chúng [cơ gian sườn trong] chạy chếch xuống dưới và ra sau từ bờ dưới của xương sườn trên tới bờ trên của xương sườn dưới". Hướng này ngược với cơ gian sườn ngoài.
+Câu 198: Đường cung là mốc giải phẫu quan trọng liên quan đến cấu trúc nào?
+A. Bao cơ thẳng bụng
+B. Ống bẹn
+C. Cơ hoành
+D. Hoành chậu hông
+Đáp án: A
+Giải thích: Đường cung là nơi cấu trúc của lá sau bao cơ thẳng bụng thay đổi. Phía trên nó, lá sau được tạo bởi cân cơ chéo trong và ngang bụng. Phía dưới nó, các cân này đi ra trước, lá sau chỉ còn mạc ngang.
+Câu 199: Lỗ thực quản của cơ hoành nằm ở ngang mức đốt sống nào?
+A. T8
+B. T10
+C. T12
+D. L1
+Đáp án: B
+Giải thích: "Lỗ thực quản nằm ở ngang mức đốt sống ngực X". Lỗ tĩnh mạch chủ ở T8, lỗ động mạch chủ ở T12.
+Câu 200: Dây chằng cung ngoài của cơ hoành bắc ngang qua trước cơ nào?
+A. Cơ thắt lưng lớn
+B. Cơ vuông thắt lưng
+C. Trụ phải của cơ hoành
+D. Cơ chậu
+Đáp án: B
+Giải thích: "Dây chằng cung ngoài bắc ngang qua trước phần trên cơ vuông cơ thắt lưng".
+Câu 201: Phần nào của cơ nâng hậu môn có vai trò quan trọng nhất trong việc duy trì góc hậu môn-trực tràng và sự tự chủ của hậu môn?
+A. Cơ chậu - cụt
+B. Cơ mu - cụt
+C. Cơ mu - trực tràng
+D. Cơ ngồi - cụt
+Đáp án: C
+Giải thích: Cơ mu - trực tràng "từ xương mu chạy ra sau ôm lấy bờ sau ống hậu môn". Sự co của nó kéo góc hậu môn-trực tràng ra trước, tạo một góc nhọn giúp ngăn phân đi xuống.
+Câu 202: Các cơ của hoành niệu-dục (lớp sâu của đáy chậu) bao gồm:
+A. Cơ hành xốp và cơ ngồi hang
+B. Cơ ngang đáy chậu sâu và cơ thắt niệu đạo ngoài
+C. Cơ nâng hậu môn và cơ ngồi - cụt
+D. Cơ thắt hậu môn ngoài và cơ ngang đáy chậu nông
+Đáp án: B
+Giải thích: "Các cơ của lớp sâu của đáy chậu là cơ ngang đáy chậu sâu và cơ thắt niệu đạo ngoài. Các cơ đáy chậu và mạc phủ trên hai mặt của chúng tạo nên hoành niệu - dục".
+Câu 203: Cơ nào sau đây có tác dụng kéo góc miệng sang bên, như trong trạng thái căng thẳng?
+A. Cơ gò má lớn
+B. Cơ nâng góc miệng
+C. Cơ cười 
+D. Cơ hạ góc miệng
+Đáp án: C
+Giải thích: Động tác của cơ cười được mô tả là "Kéo góc miệng sang bên như khi ở trạng thái căng thẳng. Thực ra cơ này không tham gia vào cử động cười nhiều hơn các cơ khác".
+Câu 204: Thần kinh nào chi phối cho bụng trước của cơ hai bụng?
+A. Thần kinh mặt (VII)
+B. Thần kinh thiệt hầu (IX)
+C. Nhánh của thần kinh hàm dưới (V3)
+D. Quai cổ
+Đáp án: C
+Giải thích: Cơ hai bụng có chi phối thần kinh kép: "Bụng sau: thần kinh mặt; Bụng trước: thần kinh cơ hàm móng, nhánh của thần kinh huyệt răng dưới (thuộc thần kinh hàm dưới)".
+Câu 205: Cơ nào sau đây có tác dụng hạ thấp xương móng và thanh quản?
+A. Các cơ trên móng
+B. Các cơ dưới móng
+C. Các cơ bậc thang
+D. Cơ ức - đòn - chũm
+Đáp án: B
+Giải thích: Các cơ dưới móng (ức-móng, vai-móng, ức-giáp, giáp-móng) có chức năng chung là "làm hạ thấp xương móng và thanh quản trong lúc nuốt và nói".
+Câu 206: Bao cảnh là một phần của cấu trúc mạc nào?
+A. Lá nông mạc cổ
+B. Lá trước khí quản
+C. Lá trước sống
+D. Nó là một phần dày lên của cả ba lá mạc cổ
+Đáp án: D
+Giải thích: Bao cảnh là một ống mạc bao quanh động mạch cảnh chung/trong, tĩnh mạch cảnh trong và thần kinh lang thang. Nó được hình thành bởi sự liên tiếp của cả ba lá mạc cổ sâu khi chúng bao bọc các cấu trúc này.
+Câu 207: Cơ nào sau đây có tác dụng ép các tạng bụng và được chi phối bởi các thần kinh gian sườn và thần kinh chậu-hạ vị/chậu-bẹn?
+A. Cơ thẳng bụng
+B. Cơ ngang bụng
+C. Cơ vuông thắt lưng
+D. Cơ hoành
+Đáp án: B
+Giải thích: Cơ ngang bụng có tác dụng chính là "Ép các tạng bụng" và được chi phối bởi "những nhánh từ các thần kinh NVII - NXII và các thần kinh chậu - hạ vị và chậu - bẹn".
+Câu 208: Cơ răng sau trên và cơ răng sau dưới có chức năng chính là gì?
+A. Vận động cột sống
+B. Vận động xương vai
+C. Hỗ trợ hô hấp
+D. Giữ vững cột sống
+Đáp án: C
+Giải thích: Mặc dù nằm ở lưng, chúng là các cơ hô hấp phụ. Cơ răng sau trên nâng xương sườn (hít vào), cơ răng sau dưới hạ xương sườn (thở ra).
+Câu 209: Một bệnh nhân bị thoát vị đĩa đệm chèn ép rễ thần kinh C4. Ngoài đau và tê bì, bệnh nhân có thể bị yếu cơ nào sau đây?
+A. Cơ delta
+B. Cơ nhị đầu cánh tay
+C. Cơ hoành
+D. Cơ thang
+Đáp án: C
+Giải thích: Thần kinh hoành, chi phối vận động cho cơ hoành, có nguồn gốc chủ yếu từ các rễ cổ C3, C4, C5. Chèn ép rễ C4 có thể ảnh hưởng đến chức năng của thần kinh hoành và gây yếu cơ hoành.
+Câu 210: Thể đáy chậu có vai trò quan trọng trong việc:
+A. Nâng đỡ tử cung và bàng quang.
+B. Là nơi hội tụ và neo giữ của nhiều cơ đáy chậu.
+C. Tạo thành cơ thắt niệu đạo.
+D. Cả A và B đều đúng.
+Đáp án: D
+Giải thích: Thể đáy chậu là một khối xơ-cơ trung tâm, là nơi bám của nhiều cơ như cơ hành xốp, cơ ngang đáy chậu, cơ thắt hậu môn ngoài. Sự toàn vẹn của nó rất quan trọng để nâng đỡ các tạng chậu và duy trì chức năng của sàn chậu.
+Câu 211: Cơ nào sau đây có tác dụng làm ngắn sàn miệng?
+A. Cơ hàm - móng
+B. Cơ cằm - móng
+C. Cơ trâm - móng
+D. Cơ hai bụng
+Đáp án: B
+Giải thích: Động tác của cơ cằm - móng được mô tả là "Kéo xương móng ra trước và lên trên; làm ngắn sàn miệng".
+Câu 212: Cơ nào sau đây có tác dụng kéo dài sàn miệng?
+A. Cơ hàm - móng
+B. Cơ cằm - móng
+C. Cơ trâm - móng
+D. Cơ hai bụng
+Đáp án: C
+Giải thích: Động tác của cơ trâm - móng là "Nâng và kéo xương móng ra sau, kéo dài sàn miệng".
+`;
+        // KHÔNG XÓA DẤU NHÁY NGƯỢC (`) Ở TRÊN
+
+        function parseQuizData(text) {
+            const lines = text.split('\n').map(l => l.replace('\r', '').trim()).filter(l => l);
+            const questions = [];
+            let currentQ = null;
+
+            for (let i = 0; i < lines.length; i++) {
+                const line = lines[i];
+                if (line.startsWith('Câu ')) {
+                    if (currentQ && currentQ.options.A && currentQ.answer) {
+                        questions.push(currentQ);
+                    }
+                    const numMatch = line.match(/Câu (\d+):/);
+                    const numMatchAlt = line.match(/Câu (\d+)\./);
+                    const id = numMatch ? numMatch[1] : (numMatchAlt ? numMatchAlt[1] : (questions.length + 1).toString());
+                    const qText = line.substring(line.indexOf(numMatch ? ':' : '.') + 1).trim();
+                    currentQ = { id, question: qText, options: {}, answer: '' };
+                } else if (line.startsWith('A. ') && currentQ) {
+                    currentQ.options['A'] = line.substring(3).trim();
+                } else if (line.startsWith('B. ') && currentQ) {
+                    currentQ.options['B'] = line.substring(3).trim();
+                } else if (line.startsWith('C. ') && currentQ) {
+                    currentQ.options['C'] = line.substring(3).trim();
+                } else if (line.startsWith('D. ') && currentQ) {
+                    currentQ.options['D'] = line.substring(3).trim();
+                } else if (line.startsWith('Đáp án:') && currentQ) {
+                    currentQ.answer = line.replace('Đáp án:', '').trim();
+                } else if (currentQ && !currentQ.options['A'] && !line.startsWith('Giải thích') && !line.startsWith('Phần') && !line.startsWith('[')) {
+                    currentQ.question += ' ' + line;
+                }
+            }
+            if (currentQ && currentQ.options.A && currentQ.answer) {
+                questions.push(currentQ);
+            }
+            return questions;
+        }
+
+        function App() {
+            const [appState, setAppState] = useState('intro');
+            const [questions, setQuestions] = useState([]);
+            const [currentIndex, setCurrentIndex] = useState(0);
+            const [answers, setAnswers] = useState({});
+            const [flagged, setFlagged] = useState(new Set());
+            const [timeRemaining, setTimeRemaining] = useState(55 * 60);
+            const [showMatrix, setShowMatrix] = useState(false);
+            const [isPaused, setIsPaused] = useState(false);
+
+            useEffect(() => {
+                const parsed = parseQuizData(rawQuizData);
+                setQuestions(parsed);
+            }, []);
+
+            useEffect(() => {
+                let timer;
+                if (appState === 'quiz' && !isPaused && timeRemaining > 0) {
+                    timer = setInterval(() => {
+                        setTimeRemaining(prev => prev - 1);
+                    }, 1000);
+                } else if (timeRemaining <= 0 && appState === 'quiz') {
+                    submitQuiz();
+                }
+                return () => clearInterval(timer);
+            }, [appState, timeRemaining, isPaused]);
+
+            const formatTime = (seconds) => {
+                const h = Math.floor(seconds / 3600);
+                const m = Math.floor((seconds % 3600) / 60);
+                const s = seconds % 60;
+                if (h > 0) return h + ":" + m.toString().padStart(2, '0') + ":" + s.toString().padStart(2, '0');
+                return m.toString().padStart(2, '0') + ":" + s.toString().padStart(2, '0');
+            };
+
+            const startQuiz = () => {
+                setAppState('quiz');
+                setAnswers({});
+                setFlagged(new Set());
+                setTimeRemaining(55 * 60);
+                setCurrentIndex(0);
+                setIsPaused(false);
+            };
+
+            const restartQuiz = () => {
+                setAppState('intro');
+                setAnswers({});
+                setFlagged(new Set());
+                setTimeRemaining(55 * 60);
+                setCurrentIndex(0);
+                setShowMatrix(false);
+                setIsPaused(false);
+            };
+
+            const submitQuiz = () => {
+                setAppState('result');
+                setCurrentIndex(0);
+                setShowMatrix(false);
+                setIsPaused(false);
+            };
+
+            const togglePause = () => {
+                if (appState === 'quiz') {
+                    setIsPaused(!isPaused);
+                }
+            };
+
+            const toggleFlag = () => {
+                const newFlagged = new Set(flagged);
+                if (newFlagged.has(currentIndex)) {
+                    newFlagged.delete(currentIndex);
+                } else {
+                    newFlagged.add(currentIndex);
+                }
+                setFlagged(newFlagged);
+            };
+
+            const handleSelectAnswer = (optionKey) => {
+                if (appState !== 'quiz') return;
+                if (answers[currentIndex]) return;
+                setAnswers(prev => ({
+                    ...prev,
+                    [currentIndex]: optionKey
+                }));
+            };
+
+            const calculateScore = () => {
+                let correct = 0;
+                questions.forEach((q, index) => {
+                    if (answers[index] === q.answer) correct++;
+                });
+                return correct;
+            };
+
+            if (appState === 'intro') {
+                return (
+                    <div className="min-h-screen bg-red-50 text-slate-900 flex flex-col items-center justify-center p-4">
+                        <div className="max-w-2xl w-full bg-white rounded-2xl shadow-xl overflow-hidden border border-red-100">
+                            <div className="bg-red-700 p-8 flex flex-col items-center text-white">
+                                <div className="bg-white/20 p-5 rounded-full mb-4">
+                                    <i className="fa-solid fa-heartbeat text-5xl text-red-50"></i>
+                                </div>
+                                <h1 className="text-2xl md:text-3xl font-bold text-center mb-2">PHẦN 2 CÂU HỎI TRẮC NGHIỆM GIẢI PHẪU HỆ CƠ</h1>
+                                <p className="text-red-100 text-lg font-medium">TÀI LIỆU ĐƯỢC BIÊN SOẠN BỞI TEAMDRCAT</p>
+                            </div>
+                            <div className="p-8">
+                                <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+                                    <div className="flex items-center gap-4 bg-slate-50 p-4 rounded-xl border border-slate-100">
+                                        <div className="bg-blue-100 p-3 rounded-lg text-blue-600"><i className="fa-solid fa-list-check text-2xl"></i></div>
+                                        <div>
+                                            <p className="text-sm text-slate-500 font-medium">Tổng số câu hỏi</p>
+                                            <p className="text-xl font-bold text-slate-800">{questions.length} câu</p>
+                                        </div>
+                                    </div>
+                                    <div className="flex items-center gap-4 bg-slate-50 p-4 rounded-xl border border-slate-100">
+                                        <div className="bg-orange-100 p-3 rounded-lg text-orange-600"><i className="fa-solid fa-clock text-2xl"></i></div>
+                                        <div>
+                                            <p className="text-sm text-slate-500 font-medium">Thời gian làm bài</p>
+                                            <p className="text-xl font-bold text-slate-800">55 Phút</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div className="bg-red-50 rounded-xl p-5 mb-8 border border-red-100 flex items-start gap-4 text-red-800">
+                                    <i className="fa-solid fa-circle-exclamation shrink-0 mt-1 text-xl"></i>
+                                    <div className="text-sm">
+                                        <p className="font-semibold mb-1">Quy chế thi:</p>
+                                        <ul className="list-disc pl-5 space-y-1">
+                                            <li>Mỗi câu hỏi chỉ có 1 phương án đúng duy nhất.</li>
+                                            <li>Bạn có thể chọn đánh dấu (Flag) những câu chưa chắc chắn để xem lại.</li>
+                                            <li>Hệ thống sẽ tự động thu bài khi hết giờ. Điểm được tính trên số câu đúng.</li>
+                                        </ul>
+                                    </div>
+                                </div>
+
+                                <button 
+                                    onClick={startQuiz}
+                                    disabled={questions.length === 0}
+                                    className="w-full bg-red-600 hover:bg-red-700 text-white text-lg font-bold py-4 rounded-xl transition-all shadow-lg hover:shadow-red-600/30 flex items-center justify-center gap-3 disabled:opacity-50"
+                                >
+                                    <i className="fa-solid fa-play text-2xl"></i>
+                                    Bắt Đầu Làm Bài Ngay
+                                </button>
+                                <div className="mt-6 text-center text-slate-400 text-sm font-medium">
+                                    TÀI LIỆU ĐƯỢC BIÊN SOẠN BỞI TEAMDRCAT
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                );
+            }
+
+            const currentQ = questions[currentIndex];
+            const isResult = appState === 'result';
+
+            return (
+                <div className="min-h-screen bg-red-50 flex flex-col md:flex-row">
+                    
+                    {showMatrix && (
+                        <div className="fixed inset-0 bg-slate-900/50 z-20 md:hidden" onClick={() => setShowMatrix(false)}></div>
+                    )}
+
+                    <aside className={
+                        "fixed md:sticky top-0 right-0 h-screen w-80 bg-white border-l border-slate-200 shadow-2xl md:shadow-none z-30 " +
+                        "flex flex-col transition-transform duration-300 ease-in-out " +
+                        (showMatrix ? "translate-x-0 " : "translate-x-full md:translate-x-0 ") +
+                        "md:order-2"
+                    }>
+                        <div className="p-5 border-b border-slate-100 bg-white flex justify-between items-center">
+                            <h2 className="font-bold text-slate-800 flex items-center gap-2">
+                                <i className="fa-solid fa-book-open text-xl text-red-600"></i>
+                                Danh sách câu hỏi
+                            </h2>
+                            <button className="md:hidden text-slate-400" onClick={() => setShowMatrix(false)}>
+                                <i className="fa-solid fa-circle-xmark text-2xl"></i>
+                            </button>
+                        </div>
+                        
+                        <div className="flex-1 overflow-y-auto p-4">
+                            <div className="grid grid-cols-5 gap-2">
+                                {questions.map((q, i) => {
+                                    let btnStyle = "bg-slate-100 text-slate-600 border border-slate-200 hover:bg-slate-200";
+                                    const hasAnswered = !!answers[i];
+                                    const isCorrect = answers[i] === q.answer;
+                                    
+                                    if (isResult || hasAnswered) {
+                                        if (!hasAnswered) btnStyle = "bg-slate-100 text-slate-400 border-dashed border-slate-300";
+                                        else if (isCorrect) btnStyle = "bg-green-100 text-green-700 border-green-300";
+                                        else btnStyle = "bg-red-100 text-red-700 border-red-300";
+                                        
+                                        if (currentIndex === i && !isResult) btnStyle += " ring-2 ring-red-500 ring-offset-2";
+                                    } else {
+                                        if (currentIndex === i) btnStyle = "bg-red-600 text-white shadow-md";
+                                    }
+
+                                    if (flagged.has(i)) btnStyle += " ring-2 ring-orange-500 ring-offset-1";
+
+                                    return (
+                                        <button
+                                            key={i}
+                                            onClick={() => {
+                                                setCurrentIndex(i);
+                                                if(window.innerWidth < 768) setShowMatrix(false);
+                                            }}
+                                            className={"h-10 w-full rounded-lg text-sm font-semibold transition-all " + btnStyle}
+                                        >
+                                            {q.id}
+                                        </button>
+                                    );
+                                })}
+                            </div>
+                        </div>
+
+                        <div className="p-5 bg-slate-50 border-t border-slate-200">
+                            {!isResult ? (
+                                <React.Fragment>
+                                    <div className="flex items-center gap-3 text-sm text-slate-600 mb-4 flex-wrap">
+                                        <div className="flex items-center gap-1"><div className="w-4 h-4 rounded-full bg-red-100 border border-red-300"></div> Đã làm</div>
+                                        <div className="flex items-center gap-1"><div className="w-4 h-4 rounded-full bg-slate-100 border border-slate-200"></div> Chưa làm</div>
+                                        <div className="flex items-center gap-1"><div className="w-4 h-4 rounded-full bg-slate-100 ring-2 ring-orange-400"></div> Cờ</div>
+                                    </div>
+                                    <button 
+                                        onClick={submitQuiz}
+                                        className="w-full bg-slate-800 hover:bg-slate-900 text-white font-bold py-3 rounded-xl flex items-center justify-center gap-2 transition-colors"
+                                    >
+                                        <i className="fa-solid fa-paper-plane text-lg"></i> Nộp Bài Thi
+                                    </button>
+                                </React.Fragment>
+                            ) : (
+                                <button 
+                                    onClick={restartQuiz}
+                                    className="w-full bg-red-600 hover:bg-red-700 text-white font-bold py-3 rounded-xl flex items-center justify-center gap-2 transition-colors"
+                                >
+                                    <i className="fa-solid fa-rotate-right text-lg"></i> Làm Lại Bài Thi
+                                </button>
+                            )}
+                        </div>
+                    </aside>
+
+                    <main className="flex-1 flex flex-col h-screen overflow-y-auto md:order-1 relative">
+                        <header className="bg-white px-6 py-4 shadow-sm sticky top-0 z-10 flex items-center justify-between">
+                            <div className="flex items-center gap-3">
+                                <div className="bg-red-100 p-2 rounded-lg text-red-700 hidden sm:block">
+                                    <i className="fa-solid fa-heartbeat text-2xl"></i>
+                                </div>
+                                <div>
+                                    <h1 className="font-bold text-slate-800 line-clamp-1">PHẦN 2 CÂU HỎI TRẮC NGHIỆM GIẢI PHẪU HỆ CƠ</h1>
+                                    <p className="text-xs text-slate-500">TÀI LIỆU ĐƯỢC BIÊN SOẠN BỞI TEAMDRCAT</p>
+                                </div>
+                            </div>
+
+                            <div className="flex items-center gap-4">
+                                {!isResult && (
+                                    <React.Fragment>
+                                        <div className="flex items-center gap-2 bg-slate-100 px-4 py-2 rounded-full font-mono text-slate-700 border border-slate-200">
+                                            <i className={"fa-solid fa-clock text-lg " + (timeRemaining < 300 ? "text-red-500 animate-pulse" : "text-slate-500")}></i>
+                                            <span className={timeRemaining < 300 ? "text-red-600 font-bold" : "font-semibold"}>
+                                                {formatTime(timeRemaining)}
+                                            </span>
+                                        </div>
+                                        <button 
+                                            onClick={togglePause}
+                                            className={"p-2 rounded-full transition-colors w-10 h-10 flex items-center justify-center border " + (isPaused ? "bg-red-100 text-red-600 border-red-300 animate-pulse" : "bg-slate-100 hover:bg-slate-200 text-slate-700 border-slate-200")}
+                                            title={isPaused ? "Tiếp tục" : "Tạm dừng"}
+                                        >
+                                            <i className={"fa-solid " + (isPaused ? "fa-play" : "fa-pause")}></i>
+                                        </button>
+                                    </React.Fragment>
+                                )}
+                                <button 
+                                    className="md:hidden bg-red-100 text-red-700 p-2 rounded-lg"
+                                    onClick={() => setShowMatrix(true)}
+                                >
+                                    <i className="fa-solid fa-list-check text-xl"></i>
+                                </button>
+                            </div>
+                        </header>
+
+                        <div className="flex-1 p-4 sm:p-8 max-w-4xl mx-auto w-full">
+                            
+                            {isPaused && appState === 'quiz' ? (
+                                <div className="bg-white rounded-2xl shadow-sm border border-slate-200 p-8 sm:p-12 text-center animate-in fade-in flex flex-col items-center justify-center min-h-[50vh]">
+                                    <div className="bg-red-50 p-6 rounded-full mb-6">
+                                        <i className="fa-solid fa-pause text-5xl text-red-500"></i>
+                                    </div>
+                                    <h2 className="text-2xl font-bold text-slate-800 mb-4">Bài thi đang tạm dừng</h2>
+                                    <p className="text-slate-500 mb-8 max-w-md mx-auto">Thời gian đã được dừng lại. Đề thi được ẩn đi để đảm bảo tính công bằng trong lúc bạn tạm nghỉ.</p>
+                                    <button 
+                                        onClick={togglePause}
+                                        className="bg-red-600 hover:bg-red-700 text-white font-bold py-3 px-8 rounded-xl flex items-center gap-2 transition-all shadow-lg hover:shadow-red-500/30"
+                                    >
+                                        <i className="fa-solid fa-play text-xl"></i> Tiếp Tục Làm Bài
+                                    </button>
+                                </div>
+                            ) : (
+                                <React.Fragment>
+                                    {isResult && currentIndex === 0 && (
+                                        <div className="bg-white rounded-2xl shadow-sm border border-slate-200 p-8 mb-8 text-center animate-in fade-in slide-in-from-bottom-4">
+                                            <i className="fa-solid fa-shield-halved text-6xl mx-auto text-red-500 mb-4 block"></i>
+                                            <h2 className="text-2xl font-bold text-slate-800 mb-4">Đã Hoàn Thành Bài Thi!</h2>
+                                            
+                                            <div className="mb-8 inline-block bg-gradient-to-r from-red-50 to-orange-50 text-red-800 px-6 py-4 rounded-2xl border border-red-100 shadow-sm">
+                                                <p className="font-bold text-lg">🎉 Chúc mừng bạn đã hoàn thành bài test!</p>
+                                                <p className="text-red-600 font-medium mt-1">Bạn đã rất nỗ lực luyện tập, hãy cố gắng phát huy nhé.</p>
+                                            </div>
+
+                                            <div className="flex justify-center items-end gap-2 mb-6">
+                                                <span className="text-6xl font-black text-red-600">{calculateScore()}</span>
+                                                <span className="text-2xl font-bold text-slate-400 mb-2">/ {questions.length}</span>
+                                            </div>
+                                            <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 justify-center max-w-2xl mx-auto">
+                                                <div className="text-center bg-green-50 p-3 rounded-xl">
+                                                    <p className="text-sm text-slate-500">Số câu đúng</p>
+                                                    <p className="text-2xl font-bold text-green-600">{calculateScore()}</p>
+                                                </div>
+                                                <div className="text-center bg-red-50 p-3 rounded-xl border border-red-100">
+                                                    <p className="text-sm text-slate-500">Số câu sai</p>
+                                                    <p className="text-2xl font-bold text-red-600">{Object.keys(answers).length - calculateScore()}</p>
+                                                </div>
+                                                <div className="text-center bg-slate-50 p-3 rounded-xl">
+                                                    <p className="text-sm text-slate-500">Chưa làm</p>
+                                                    <p className="text-2xl font-bold text-slate-400">{questions.length - Object.keys(answers).length}</p>
+                                                </div>
+                                                <div className="text-center bg-orange-50 p-3 rounded-xl border border-orange-200">
+                                                    <p className="text-sm text-slate-500">Đã đánh dấu</p>
+                                                    <p className="text-2xl font-bold text-orange-500">{flagged.size}</p>
+                                                </div>
+                                            </div>
+                                            <div className="mt-8 pt-8 border-t border-slate-100">
+                                                <p className="text-slate-600 mb-4 font-medium">Bạn có thể xem giải thích đáp án chi tiết ở bản PDF được TEAMDRCAT biên soạn</p>
+                                                <button 
+                                                    onClick={restartQuiz}
+                                                    className="inline-flex items-center gap-2 bg-slate-100 hover:bg-slate-200 text-slate-700 px-6 py-3 rounded-xl font-bold transition-colors"
+                                                >
+                                                    <i className="fa-solid fa-rotate-right text-lg"></i> Làm lại bài thi
+                                                </button>
+                                            </div>
+                                        </div>
+                                    )}
+
+                            {currentQ && (
+                                <div className="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+                                    <div className="bg-red-50/50 px-6 py-4 border-b border-slate-100 flex justify-between items-center">
+                                        <span className="font-bold text-red-800 text-lg">
+                                            Câu {currentQ.id} <span className="text-red-600/50 font-normal text-sm ml-1">({currentIndex + 1}/{questions.length})</span>
+                                        </span>
+                                        
+                                        <div className="flex items-center gap-3">
+                                            <button 
+                                                onClick={toggleFlag}
+                                                className={"flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm font-medium transition-colors " + (flagged.has(currentIndex) ? "bg-orange-100 text-orange-700 hover:bg-orange-200" : "text-slate-500 hover:bg-slate-100")}
+                                            >
+                                                <i className={"fa-solid fa-flag text-base " + (flagged.has(currentIndex) ? "text-orange-500" : "")}></i> 
+                                                <span className="hidden sm:inline">{flagged.has(currentIndex) ? 'Đã đánh dấu' : 'Đánh dấu'}</span>
+                                            </button>
+
+                                            {(isResult || !!answers[currentIndex]) && (
+                                                <span className={"px-3 py-1 rounded-full text-sm font-bold flex items-center gap-1 " + (answers[currentIndex] === currentQ.answer ? "bg-green-100 text-green-700" : "bg-red-100 text-red-700")}>
+                                                    {answers[currentIndex] === currentQ.answer 
+                                                        ? <i className="fa-solid fa-circle-check text-base"></i> 
+                                                        : <i className="fa-solid fa-circle-xmark text-base"></i>}
+                                                    {answers[currentIndex] === currentQ.answer ? 'Chính xác' : 'Sai'}
+                                                </span>
+                                            )}
+                                        </div>
+                                    </div>
+
+                                    <div className="p-6 sm:p-8">
+                                        <h3 className="text-xl text-slate-800 font-medium leading-relaxed mb-8">
+                                            {currentQ.question}
+                                        </h3>
+
+                                        <div className="space-y-3">
+                                            {['A', 'B', 'C', 'D'].map(key => {
+                                                if (!currentQ.options[key]) return null;
+                                                
+                                                const isSelected = answers[currentIndex] === key;
+                                                const isCorrectAnswer = currentQ.answer === key;
+                                                
+                                                const hasAnsweredCurrent = !!answers[currentIndex];
+                                                const showResultForThisQuestion = isResult || hasAnsweredCurrent;
+
+                                                let optionClass = "border-slate-200 text-slate-700 hover:border-red-300 hover:bg-slate-50 cursor-pointer";
+                                                
+                                                if (showResultForThisQuestion) {
+                                                    optionClass = "border-slate-200 text-slate-500 opacity-60 cursor-default";
+                                                    if (isCorrectAnswer) {
+                                                        optionClass = "border-green-500 bg-green-50 text-green-800 font-medium ring-1 ring-green-500";
+                                                    } else if (isSelected && !isCorrectAnswer) {
+                                                        optionClass = "border-red-400 bg-red-50 text-red-700 line-through decoration-red-400 decoration-2";
+                                                    }
+                                                } else {
+                                                    if (isSelected) {
+                                                        optionClass = "border-red-500 bg-red-50 text-red-800 ring-1 ring-red-500 font-medium";
+                                                    }
+                                                }
+
+                                                return (
+                                                    <div 
+                                                        key={key}
+                                                        onClick={() => handleSelectAnswer(key)}
+                                                        className={"relative flex items-start gap-4 p-4 rounded-xl border-2 transition-all " + optionClass}
+                                                    >
+                                                        <div className={
+                                                            "shrink-0 w-8 h-8 rounded-lg flex items-center justify-center font-bold text-sm " + 
+                                                            (showResultForThisQuestion && isCorrectAnswer ? 'bg-green-500 text-white' : 
+                                                                showResultForThisQuestion && isSelected && !isCorrectAnswer ? 'bg-red-500 text-white' :
+                                                                isSelected && !showResultForThisQuestion ? 'bg-red-500 text-white' : 'bg-slate-100 text-slate-500')
+                                                        }>
+                                                            {key}
+                                                        </div>
+                                                        <div className="flex-1 pt-1 text-base leading-relaxed">
+                                                            {currentQ.options[key]}
+                                                        </div>
+                                                        
+                                                        {showResultForThisQuestion && isCorrectAnswer && (
+                                                            <i className="fa-solid fa-circle-check absolute right-4 top-1/2 -translate-y-1/2 text-green-500 text-2xl"></i>
+                                                        )}
+                                                        {showResultForThisQuestion && isSelected && !isCorrectAnswer && (
+                                                            <i className="fa-solid fa-circle-xmark absolute right-4 top-1/2 -translate-y-1/2 text-red-400 text-2xl"></i>
+                                                        )}
+                                                    </div>
+                                                );
+                                            })}
+                                        </div>
+                                    </div>
+
+                                    <div className="bg-slate-50 px-6 py-4 border-t border-slate-100 flex items-center justify-between">
+                                        <button 
+                                            onClick={() => setCurrentIndex(prev => Math.max(0, prev - 1))}
+                                            disabled={currentIndex === 0}
+                                            className="flex items-center gap-2 px-5 py-2.5 rounded-lg font-medium text-slate-600 hover:bg-slate-200 disabled:opacity-30 transition-colors"
+                                        >
+                                            <i className="fa-solid fa-chevron-left text-xl"></i> <span className="hidden sm:inline">Câu Trước</span>
+                                        </button>
+                                        
+                                        <button 
+                                            onClick={() => setCurrentIndex(prev => Math.min(questions.length - 1, prev + 1))}
+                                            disabled={currentIndex === questions.length - 1}
+                                            className="flex items-center gap-2 px-5 py-2.5 rounded-lg font-bold text-white bg-red-600 hover:bg-red-700 disabled:opacity-30 transition-colors shadow-md hover:shadow-lg"
+                                        >
+                                            <span className="hidden sm:inline">Câu Tiếp Theo</span> <i className="fa-solid fa-chevron-right text-xl"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            )}
+
+                            {!isResult && currentIndex === questions.length - 1 && (
+                                <div className="mt-8 text-center p-6 bg-blue-50 border border-blue-100 rounded-2xl md:hidden">
+                                    <p className="text-blue-800 mb-4 font-medium">Bạn đã đến câu cuối cùng!</p>
+                                    <button 
+                                        onClick={submitQuiz}
+                                        className="bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-8 rounded-xl flex items-center justify-center gap-2 mx-auto transition-all shadow-lg hover:shadow-blue-500/30"
+                                    >
+                                        <i className="fa-solid fa-paper-plane text-xl"></i> Nộp Bài & Xem Điểm
+                                    </button>
+                                </div>
+                            )}
+                                </React.Fragment>
+                            )}
+                            
+                            <div className="h-12"></div>
+                        </div>
+                    </main>
+                </div>
+            );
+        }
+
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<App />);
+    </script>
+</body>
+</html>
